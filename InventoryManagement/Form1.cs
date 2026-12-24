@@ -71,6 +71,22 @@ namespace InventoryManagement
        
         private void btnInsert_Click(object sender, EventArgs e)
         {
+            SaveProductFromForm(0);
+        }
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            if (selectedProductID == 0)
+            {
+                MessageBox.Show("Please select a product from the table first!", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            SaveProductFromForm(selectedProductID);
+        }
+
+        private void SaveProductFromForm(int productId)
+        {
             ValidationResult validation = InventoryValidator.Validate(
                 txtProductName.Text,
                 cmbCategory.SelectedIndex,
@@ -88,7 +104,7 @@ namespace InventoryManagement
             {
                 Product product = new Product
                 {
-                    ProductID = selectedProductID,
+                    ProductID = productId,
                     ProductName = txtProductName.Text.Trim(),
                     Category = cmbCategory.SelectedItem != null ? cmbCategory.SelectedItem.ToString() : "",
                     Quantity = int.Parse(txtQuantity.Text.Trim()),
@@ -101,8 +117,8 @@ namespace InventoryManagement
 
                 if (success)
                 {
-                    string message = selectedProductID > 0 
-                        ? "Product details updated successfully!" 
+                    string message = productId > 0
+                        ? "Product details updated successfully!"
                         : "Product added to inventory successfully!";
 
                     MessageBox.Show(message, "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -114,18 +130,6 @@ namespace InventoryManagement
             {
                 MessageBox.Show("Error executing operation: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-
-       
-        private void btnUpdate_Click(object sender, EventArgs e)
-        {
-            if (selectedProductID == 0)
-            {
-                MessageBox.Show("Please select a product from the table first!", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            btnInsert_Click(sender, e);
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
@@ -168,8 +172,6 @@ namespace InventoryManagement
                 txtUnitPrice.Text = row.Cells["UnitPrice"].Value?.ToString();
                 txtSupplier.Text = row.Cells["Supplier"].Value?.ToString();
                 cmbStatus.SelectedItem = row.Cells["Status"].Value?.ToString();
-
-                btnInsert.Text = "Update";
             }
         }
 

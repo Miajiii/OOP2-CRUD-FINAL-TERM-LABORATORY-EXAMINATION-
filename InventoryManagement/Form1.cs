@@ -7,7 +7,10 @@ namespace InventoryManagement
     public partial class Form1 : Form
     {
         private readonly InventoryService inventoryService;
+        private readonly User currentUser;
         private int selectedProductID = 0;
+
+        public bool IsLogout { get; private set; }
 
         public Form1()
         {
@@ -15,15 +18,28 @@ namespace InventoryManagement
             inventoryService = new InventoryService();
         }
 
+        public Form1(User user) : this()
+        {
+            currentUser = user;
+        }
+
         private void Form1_Load(object sender, EventArgs e)
         {
+            if (currentUser != null)
+            {
+                lblCurrentUser.Text = $"Signed in: {currentUser.FullName} ({currentUser.Role})";
+            }
+            else
+            {
+                lblCurrentUser.Visible = false;
+                btnLogout.Visible = false;
+            }
+
             LoadProductsData();
             cmbStatus.SelectedIndex = 0;
         }
 
-        // ==========================================
-        // READ: Fetch all products from Service
-        // ==========================================
+        
         private void LoadProductsData()
         {
             try
@@ -52,9 +68,7 @@ namespace InventoryManagement
             }
         }
 
-        // ==========================================
-        // SAVE (INSERT OR UPDATE via Service)
-        // ==========================================
+       
         private void btnInsert_Click(object sender, EventArgs e)
         {
             ValidationResult validation = InventoryValidator.Validate(
@@ -102,9 +116,7 @@ namespace InventoryManagement
             }
         }
 
-        // ==========================================
-        // UPDATE: Redirects to Save logic
-        // ==========================================
+       
         private void btnUpdate_Click(object sender, EventArgs e)
         {
             if (selectedProductID == 0)
@@ -116,9 +128,6 @@ namespace InventoryManagement
             btnInsert_Click(sender, e);
         }
 
-        // ==========================================
-        // DELETE: Remove product from inventory
-        // ==========================================
         private void btnDelete_Click(object sender, EventArgs e)
         {
             if (selectedProductID == 0)
@@ -146,9 +155,7 @@ namespace InventoryManagement
             }
         }
 
-        // ==========================================
-        // DataGridView Click: Select and populate
-        // ==========================================
+      
         private void dgvProducts_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
@@ -166,9 +173,7 @@ namespace InventoryManagement
             }
         }
 
-        // ==========================================
-        // SEARCH: Live filter
-        // ==========================================
+       
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
             try
@@ -183,12 +188,19 @@ namespace InventoryManagement
             }
         }
 
-        // ==========================================
-        // Helper Functions
-        // ==========================================
         private void btnClear_Click(object sender, EventArgs e)
         {
             ClearFields();
+        }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            DialogResult confirm = MessageBox.Show("Are you sure you want to sign out?", "Confirm Sign Out", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (confirm == DialogResult.Yes)
+            {
+                IsLogout = true;
+                this.Close();
+            }
         }
 
         private void ClearFields()

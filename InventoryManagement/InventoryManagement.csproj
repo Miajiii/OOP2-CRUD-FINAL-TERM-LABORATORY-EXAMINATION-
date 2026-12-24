@@ -44,12 +44,29 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="LoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="LoginForm.Designer.cs">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SignUpForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="SignUpForm.Designer.cs">
+      <DependentUpon>SignUpForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="Product.cs" />
+    <Compile Include="User.cs" />
     <Compile Include="DbConfig.cs" />
     <Compile Include="DatabaseContext.cs" />
+    <Compile Include="PasswordHasher.cs" />
     <Compile Include="ProductRepository.cs" />
+    <Compile Include="UserRepository.cs" />
     <Compile Include="InventoryValidator.cs" />
+    <Compile Include="AuthValidator.cs" />
     <Compile Include="InventoryService.cs" />
+    <Compile Include="AuthService.cs" />
     <Compile Include="Program.cs" />
   </ItemGroup>
   <ItemGroup>

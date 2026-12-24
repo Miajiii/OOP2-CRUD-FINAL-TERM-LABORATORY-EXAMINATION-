@@ -34,7 +34,7 @@ A simple and practical desktop application for managing product inventory, built
 ![Update Record](docs/screenshots/update_product.png)
 
 ### 5. Live Search by Keyword
-![Search Filter](docs/screenshots/live_search.png)
+![Search Filter](docs/screenshots/live_search_v2.png)
 
 ---
 
